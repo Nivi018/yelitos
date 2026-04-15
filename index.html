@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para mi niña linda</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Nuestra Historia en Momentos</h1>
+        <div class="tulip-icon">🌷</div>
+      </header>
+
+      <section class="album">
+        <div class="photo-card">
+          <img src="img/foto1.jpeg" alt="Nuestro primer momento" />
+          <p>Donde todo empezó...</p>
+        </div>
+        <div class="photo-card">
+          <img src="img/foto2.jpeg" alt="Mi persona favorita" />
+          <p>Eres mi persona favorita.</p>
+        </div>
+        <div class="photo-card">
+          <img src="img/foto4.jpeg" alt="Todo es más bonito" />
+          <p>Contigo todo es más bonito.</p>
+        </div>
+        <div class="photo-card">
+          <img src="img/foto3.jpeg" alt="Hermosa sonrisa" />
+          <p>Tu sonrisa es mi felicidad.</p>
+        </div>
+        <div class="photo-card">
+          <img src="img/foto5.jpeg" alt="Eres mi complemento" />
+          <p>Tu eres mi complemento.</p>
+        </div>
+        <div class="photo-card">
+          <img src="img/foto6.jpeg" alt="Por mil aventuras más" />
+          <p>Por mil aventuras más.</p>
+        </div>
+      </section>
+
+      <section class="love-letter">
+        <h2>Querida Yelitos!,</h2>
+        <p>
+          Quería hacerte algo especial, algo que pudieras guardar siempre. Cada
+          foto aquí me recuerda lo afortunado que he sido; has estado en cada
+          uno de los momentos más maravillosos de mi vida y, como te he dicho,
+          siempre te vi conmigo con esa sonrisa tan hermosa que me encanta.
+          Ahora me quiero esforzar para que todos los días pueda tener el
+          privilegio de verla. Hoy es un día especial, porque hace un mes que te
+          graduaste como licenciada; cumpliste una de tus metas y a eso no
+          deberíamos restarle importancia. Pero también hace un mes de la
+          primera vez que pude tenerte acostada a mi lado; hace un mes que me
+          dijiste que sí al querer intentar una relación conmigo, otra vez
+          (jaja). Fue tan especial como la primera vez, pero con una gran
+          diferencia ahora: siempre me he sentido completo contigo. Te amo, lo
+          he hecho desde hace cuatro años. Hemos pasado por muchas cosas en todo
+          este tiempo, pero justo ahora, en estos momentos que estamos viviendo,
+          en esta bonita relación que ha permanecido durante tantos años, puedo
+          asegurar que no hay manera de que no esté enamorado de ti. Lo he
+          estado por mucho tiempo y hoy quiero agradecerte por todo, en especial
+          por hacer de mi vida algo bonito. Quiero recordarte lo feliz que soy
+          contigo en todo aspecto; apenas llevamos un mes y ha sido maravilloso,
+          y planeo continuar así por mucho tiempo. Contigo sí a todo, linda.
+        </p>
+        <p>
+          Eres mi complemento y, aunque sea algo digital, no quise dejar pasar
+          este día especial. Estos tulipanes son para mi niña linda. Te amo
+          muchísimo. 🌷
+        </p>
+        <div class="signature">Con amor, Ivan</div>
+        <div class="signature">El amor de tu vida.</div>
+      </section>
+    </div>
+    <!-- PLAYER CORRECTO -->
+    <div class="music-player">
+      <button id="music-btn" class="music-btn">
+        <span id="music-icon">▶️</span>
+      </button>
+
+      <input
+        type="range"
+        id="volume-control"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.5"
+      />
+
+      <audio id="love-song" loop>
+        <source src="./audio1.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <script>
+      const music = document.getElementById("love-song");
+      const btn = document.getElementById("music-btn");
+      const icon = document.getElementById("music-icon");
+      const volumeControl = document.getElementById("volume-control");
+
+      let isManuallyPaused = false;
+
+      // volumen inicial
+      music.volume = volumeControl.value;
+
+      function updateUI(isPlaying) {
+        if (isPlaying) {
+          icon.innerText = "⏸️";
+          btn.classList.add("playing");
+        } else {
+          icon.innerText = "▶️";
+          btn.classList.remove("playing");
+        }
+      }
+
+      function toggleMusic() {
+        if (music.paused) {
+          music
+            .play()
+            .then(() => {
+              updateUI(true);
+              isManuallyPaused = false;
+            })
+            .catch((err) => console.log("Error:", err));
+        } else {
+          music.pause();
+          updateUI(false);
+          isManuallyPaused = true;
+        }
+      }
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      window.addEventListener(
+        "click",
+        () => {
+          if (music.paused && !isManuallyPaused) {
+            music
+              .play()
+              .then(() => updateUI(true))
+              .catch(() => {});
+          }
+        },
+        { once: true },
+      );
+
+      volumeControl.addEventListener("input", () => {
+        music.volume = volumeControl.value;
+      });
+
+      updateUI(false);
+    </script>
+  </body>
+</html>
